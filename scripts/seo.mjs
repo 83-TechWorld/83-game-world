@@ -142,7 +142,7 @@ const noscript = `<!--SEO-BODY-->
         <h1>${BRAND}: free online learning games for kids</h1>
         <p>${esc(HOME.desc)}</p>
         <ul>${GAMES.map(g => `<li><a href="/games/${g.slug}/index.html">${esc(g.title)}</a>: ${esc(g.desc)}</li>`).join('')}</ul>
-        <p>Guides for parents and teachers: <a href="/parents/index.html">Parents' Corner</a>. Latest games: <a href="/whats-new/index.html">What's New</a>.</p>
+        <p>Guides for parents and teachers: <a href="/parents/index.html">Parents' Corner</a> and <a href="/guides/index.html">Game Guides</a>. Latest games: <a href="/whats-new/index.html">What's New</a>.</p>
         <p>Please turn on JavaScript to play.</p>
       </main>
     </noscript>
@@ -177,6 +177,7 @@ for (const g of GAMES) {
       <h3>Controls</h3><p>${esc(G.controls)}</p>
       <h3>Skills kids practise</h3><ul>${skills.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       <h3>For parents and teachers</h3><p>${esc(G.parents)}</p>
+      <p><a href="/guides/${g.slug}/index.html">Read the full ${esc(g.name)} guide for parents and teachers</a>: what every level teaches and activities to try at home.</p>
       <h3>More free games</h3><p>${rel.map(x => `<a href="/games/${x.slug}/index.html">${esc(x.name)}</a>`).join(' &middot; ')} &middot; <a href="/">All games</a></p>
       <p>${FOOTER_LINKS.map(([t, u]) => `<a href="${u}">${t}</a>`).join(' &middot; ')}</p>
     </section>

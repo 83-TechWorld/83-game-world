@@ -295,6 +295,8 @@ export const ARTICLES = [
 
 // Newest first. Dates come from when each game went live.
 export const UPDATES = [
+  ['2026-11-30', 'New <a href="/guides/index.html">Game Guides</a>: a full guide for parents and teachers for every game, covering the right age, what each level teaches and activities away from the screen. Parents\' Corner also grows to 20 articles, with new guides on phonics, spelling, vocabulary, number sense, shapes, colours, the planets, habits, memory, puzzles, safety and choosing games.'],
+  ['2026-11-24', 'All learning games now use one clear, friendly recorded voice, and the next question waits until the voice has finished speaking.'],
   ['2026-11-24', 'New game: <a href="/games/friend-rescue/index.html">Friend Rescue Quest</a>, a 12-level platform adventure where you name the hero and every friend you rescue.'],
   ['2026-11-24', 'New game: <a href="/games/shape-stacker/index.html">Shape Stacker</a>, a falling-shapes geometry puzzle with 32 shapes, from triangles and hexagons to 3D nets, across 15 levels.'],
   ['2026-11-21', 'Parents\' Corner opens with six guides for families: telling the time, kitchen science, road and fire safety, screen time, prepositions and building science.'],
