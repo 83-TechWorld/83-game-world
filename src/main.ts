@@ -50,6 +50,9 @@ addEventListener('pointermove', e => {
   sky.style.setProperty('--my', String((e.clientY / innerHeight - 0.5) * 2))
 })
 
+// ---- top menu: editorial pages are one tap away ----
+app.appendChild(h('nav', 'topnav', `<a class="brand" href="/">🎮 Kids Games 4u</a><span class="links"><a href="/parents/index.html">Parents' Corner</a><a href="/guides/index.html">Game Guides</a><a href="/whats-new/index.html">What's New</a><a href="/about/index.html">About</a><a href="/contact/index.html">Contact</a></span>`))
+
 // ---- hero title ----
 const hero = h('header', 'hero')
 const COLORS = ['#ff5a6a', '#ff9a3a', '#ffc61a', '#3fcf6a', '#3ea0ff', '#a45cff', '#ff5aa5']
@@ -163,6 +166,20 @@ for (const [grp, title] of SHELVES) {
   })
   sec.appendChild(grid); app.appendChild(sec); shelves.push([grp, sec])
 }
+;(() => {
+  const A: [string, string][] = [
+    ['how-to-teach-phonics-at-home', 'How to Teach Phonics at Home'],
+    ['number-sense-activities-for-preschoolers', 'Number Sense Activities for 3 to 5 Year Olds'],
+    ['how-to-teach-a-child-to-tell-the-time', 'How to Teach a Child to Tell the Time'],
+    ['how-to-explain-the-planets-to-kids', 'How to Explain the Planets to Kids'],
+    ['choosing-video-games-for-children-by-age', 'How to Choose Video Games by Age'],
+    ['screen-time-guidelines-for-young-children', 'Screen Time Guidelines for Young Children'],
+  ]
+  app.appendChild(h('section', 'about parents', `<h2>For parents and teachers</h2>
+    <p>Every game has a full <a href="/guides/index.html">guide for parents and teachers</a> that explains the right age, what each level teaches and activities to try away from the screen. Our <a href="/parents/index.html">Parents' Corner</a> has practical articles on reading, numbers, shapes, science, safety and healthy habits.</p>
+    <ul class="feat">${A.map(([s, t]) => `<li><a href="/parents/${s}/index.html">${t}</a></li>`).join('')}</ul>
+    <p><a href="/parents/index.html">All articles &rarr;</a> &nbsp; <a href="/guides/index.html">All game guides &rarr;</a></p>`))
+})()
 ;(() => {
   const f = h('footer', 'about', `<h2>Free Online Learning Games for Kids</h2>
     <p><b>Kids Games 4u</b> is a free collection of fun, safe browser games where children learn while they play: the alphabet and phonics, counting and adding numbers, shapes and colours, English words, the solar system and planets, and how to tell time on a clock. No sign-up and no downloads: just tap and play on a tablet, phone or computer.</p>
