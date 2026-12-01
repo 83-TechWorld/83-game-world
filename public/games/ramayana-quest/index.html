@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+ html,body{margin:0;height:100%;background:#2a1030;overflow:hidden;font-family:'Baloo 2','Fredoka','Chalkboard SE','Comic Sans MS','Trebuchet MS',system-ui,sans-serif;color:#3a2410;-webkit-user-select:none;user-select:none}
+ canvas#c{position:fixed;left:0;top:0;display:block;touch-action:none;outline:none}
+ #menu{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(40,10,30,.35);z-index:10}
+ #menu.hidden{display:none}
+ .card{width:min(900px,94vw);max-height:92vh;overflow:auto;background:linear-gradient(#fffaf0,#fff3dc);border:4px solid #f0b43a;border-radius:28px;padding:16px 22px 18px;box-shadow:0 10px 0 rgba(120,50,0,.25),0 30px 60px rgba(0,0,0,.35);text-align:center;box-sizing:border-box}
+ .card h1{margin:2px 0 0;font-size:clamp(26px,5vw,42px);line-height:1.05;color:#d9480f;text-shadow:0 3px 0 #ffd23b}
+ .card h1 small{display:block;font-size:.42em;color:#7a3a10;text-shadow:none;margin-top:6px}
+ .card h2{margin:4px 0;font-size:clamp(20px,4vw,30px);color:#7a3a10}
+ .card p{margin:6px 0;font-weight:700}
+ .small{font-size:13px;color:#8a5a2a}
+ .back{position:absolute;left:12px;top:10px;background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;text-decoration:none;color:#7a3a10;box-shadow:0 4px 0 rgba(0,0,0,.2);font-size:14px;z-index:12}
+ .chap{display:flex;gap:10px;align-items:baseline;justify-content:center;flex-wrap:wrap;margin:10px 0 2px;color:#c0561a;font-size:17px}
+ .chap span{font-size:13px;color:#8a5a2a;font-weight:700}.chap.two{color:#2a5ab0}
+ .lvls{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:6px 0}
+ .lv{border:0;border-radius:14px;padding:5px 2px 3px;font-weight:900;font-size:19px;background:#ffe9c4;color:#7a3a10;box-shadow:0 4px 0 rgba(120,60,0,.2);cursor:pointer;line-height:1.1;font-family:inherit}
+ .lv.rr{background:#dcebff;color:#1f3f80}
+ .lv small{display:block;font-size:10px;font-weight:800;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .lv span{display:block;font-size:10px;letter-spacing:0;min-height:12px}
+ .lv.boss{background:#ffd6c8}.lv.rr.boss{background:#e6d6ff}.lv.sel{outline:4px solid #ff8c1a;transform:translateY(-2px)}
+ .lv:disabled{opacity:.4;cursor:not-allowed}
+ .opts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+ .tg{border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:14px;background:#f6e6c8;color:#7a3a10;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.12);font-family:inherit}
+ .tg.on{background:#2fa85a;color:#fff}
+ .go{border:0;border-radius:999px;padding:12px 30px;font-weight:900;font-size:21px;background:linear-gradient(#ffb03a,#ff6a1a);color:#fff;cursor:pointer;box-shadow:0 6px 0 #b8430a;margin:5px 6px;font-family:inherit}
+ .go.alt{background:#f6e6c8;color:#7a3a10;box-shadow:0 6px 0 #d8b888;font-size:17px}
+ .go:active{transform:translateY(4px)}
+ .help{font-size:13px;font-weight:700;color:#8a5a2a;margin-top:8px;line-height:1.45}
+ .stars{font-size:44px;letter-spacing:6px;margin:4px 0}
+ .stars span{opacity:.2;display:inline-block}.stars span.on{opacity:1;animation:pop .5s backwards}
+ .stars span:nth-child(2){animation-delay:.2s}.stars span:nth-child(3){animation-delay:.4s}
+ @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+ .factbox{background:#fff6d6;border:2px dashed #e0a82a;border-radius:16px;padding:10px 14px;margin:10px auto;max-width:600px;font-weight:700;line-height:1.45}
+ .fact{font-size:19px;line-height:1.45;max-width:620px;margin:8px auto!important}
+ .scroll-ic,.trophy{font-size:56px;animation:pop .6s}
+ .facts{text-align:left;max-width:700px;margin:8px auto;padding-left:22px;line-height:1.45;font-weight:600}
+ .facts li{margin:6px 0}.facts li.locked{opacity:.5}
+ #btns{position:fixed;inset:0;pointer-events:none;z-index:5}
+ #btns.hidden{display:none}
+ #btns button{pointer-events:auto;position:absolute;border:3px solid #fff;border-radius:50%;background:rgba(90,30,10,.42);color:#fff;font-size:28px;width:74px;height:74px;touch-action:none;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;cursor:pointer;font-family:inherit;padding:0}
+ #btns button.on{background:rgba(255,160,30,.75)}
+ #lB{left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom))}
+ #rB{left:max(98px,calc(env(safe-area-inset-left) + 84px));bottom:max(14px,env(safe-area-inset-bottom))}
+ #dB{left:max(60px,calc(env(safe-area-inset-left) + 46px));bottom:max(96px,calc(env(safe-area-inset-bottom) + 82px));width:56px!important;height:56px!important;font-size:22px!important}
+ #jB{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:86px!important;height:86px!important;font-size:34px!important}
+ #aB{right:max(110px,calc(env(safe-area-inset-right) + 96px));bottom:max(14px,env(safe-area-inset-bottom))}
+ #sB{right:max(34px,calc(env(safe-area-inset-right) + 20px));bottom:max(112px,calc(env(safe-area-inset-bottom) + 98px));width:62px!important;height:62px!important;font-size:24px!important}
+ #pauseB{right:max(10px,env(safe-area-inset-right));top:10px;width:48px!important;height:48px!important;font-size:20px!important}
+ #skip,#finishB{position:fixed;z-index:9;border:0;border-radius:999px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+ #skip{right:12px;top:12px;padding:8px 16px;font-size:15px;background:#fff;color:#7a3a10}
+ #finishB{left:50%;bottom:24px;transform:translateX(-50%);padding:14px 34px;font-size:22px;background:linear-gradient(#ffd23b,#ff8c1a);color:#5a2a00}
+ #rot{position:fixed;left:50%;top:62px;transform:translateX(-50%);background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;z-index:11;display:none;box-shadow:0 3px 0 rgba(0,0,0,.2);white-space:nowrap}
+ @media (orientation:portrait) and (pointer:coarse){#rot.show{display:block}}
+ @media (max-height:540px){#menu{align-items:flex-end;padding-bottom:8px}.card{padding:10px 16px 12px;border-radius:20px;max-height:calc(100vh - 60px)}.card h1{font-size:26px}.card h1 small{display:inline;font-size:.5em;margin-left:8px}.help{display:none}
+  .lvls{gap:5px;margin:4px 0}.lv{font-size:15px;padding:3px 2px;border-radius:11px}.lv small{font-size:8px}.go{padding:8px 22px;font-size:18px}.stars{font-size:32px}.card p{margin:3px 0}.chap{margin:4px 0 0;font-size:14px}.chap span,.card h1 small{display:none}.lv span{min-height:0}}
+ @media (max-width:640px){.lvls{grid-template-columns:repeat(5,1fr)}}
+</style>
+<script src="/games/_shared/nav.js"></script>
+    <!--SEO-->
+    <title>Ramayana: The Great Quest – Free Ramayana Game for Kids: Hanuman, Rama and Diwali | Kids Games 4u</title>
+    <meta name="google-adsense-account" content="ca-pub-3661874605610386" />
+    <script src="/games/_shared/guide.js"></script>
+    <meta name="description" content="Free Ramayana adventure game for kids. Fly across the ocean as Hanuman to find Sita, then play as Rama to build Ram Setu, defeat Ravana and celebrate Diwali. 30 levels, 7 boss fights and 30 hidden &quot;Did you know?&quot; facts." />
+    <meta name="keywords" content="Ramayana game for kids, Hanuman game, Rama game, Diwali game for kids, Indian mythology game, Ram Setu game, platform game for kids, Kids Games 4u" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#7cc6ff" />
+    <link rel="canonical" href="https://kidsgames4u.com/games/ramayana-quest/index.html" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:site_name" content="Kids Games 4u" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ramayana: The Great Quest – Free Ramayana Game for Kids: Hanuman, Rama and Diwali | Kids Games 4u" />
+    <meta property="og:description" content="Free Ramayana adventure game for kids. Fly across the ocean as Hanuman to find Sita, then play as Rama to build Ram Setu, defeat Ravana and celebrate Diwali. 30 levels, 7 boss fights and 30 hidden &quot;Did you know?&quot; facts." />
+    <meta property="og:url" content="https://kidsgames4u.com/games/ramayana-quest/index.html" />
+    <meta property="og:image" content="https://kidsgames4u.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ramayana: The Great Quest – Free Ramayana Game for Kids: Hanuman, Rama and Diwali | Kids Games 4u" />
+    <meta name="twitter:description" content="Free Ramayana adventure game for kids. Fly across the ocean as Hanuman to find Sita, then play as Rama to build Ram Setu, defeat Ravana and celebrate Diwali. 30 levels, 7 boss fights and 30 hidden &quot;Did you know?&quot; facts." />
+    <meta name="twitter:image" content="https://kidsgames4u.com/og-image.png" />
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Ramayana: The Great Quest","url":"https://kidsgames4u.com/games/ramayana-quest/index.html","description":"Free Ramayana adventure game for kids. Fly across the ocean as Hanuman to find Sita, then play as Rama to build Ram Setu, defeat Ravana and celebrate Diwali. 30 levels, 7 boss fights and 30 hidden \"Did you know?\" facts.","applicationCategory":"GameApplication","genre":"Action","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"isFamilyFriendly":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":6},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Kids Games 4u","url":"https://kidsgames4u.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kids Games 4u","item":"https://kidsgames4u.com/"},{"@type":"ListItem","position":2,"name":"Action games","item":"https://kidsgames4u.com/"},{"@type":"ListItem","position":3,"name":"Ramayana: The Great Quest","item":"https://kidsgames4u.com/games/ramayana-quest/index.html"}]}]</script>
+    <!--/SEO-->
+  </head>
+<body>
+    <!--SEO-BODY-->
+    <noscript><style>html,body{height:auto!important;overflow:auto!important}#game-guide{display:block!important}</style></noscript>
+    <section id="game-guide" class="about-game" hidden>
+      <h2>About Ramayana: The Great Quest: a free game for ages 6+</h2>
+      <p>Ramayana: The Great Quest is a cartoon platform adventure based on the Ramayana, the ancient Indian epic by the sage Valmiki. In Chapter 1, players are Hanuman: they leap from Kishkindha over the ocean, pass the sea demons Simhika and Surasa, get past Lankini at the gates of Lanka and find Sita in Ashoka Vatika. In Chapter 2, players are Rama, with his brother Lakshmana at his side: they cross the floating stones of Ram Setu, face Kumbhakarna and Meghnad, and defeat Ravana. The story ends in Ayodhya with diyas, rangoli and fireworks for Diwali.</p>
+      <p>There are 30 levels in two chapters, with 17 different places to explore: forests, mountains, the open sea, the golden city of Lanka, palace gardens, a fire courtyard, the floating stones of Ram Setu, a stormy sea, the battlefield, the snowy Himalayas and Ravana's palace. Seven boss fights follow the story: Simhika, Surasa, Lankini, the garden guard, Kumbhakarna, Meghnad and Ravana. Each one has its own pattern to learn, such as waking Kumbhakarna from his famous sleep or becoming tiny to pass Surasa's test, as Hanuman did. Short story scenes between chapters tell the tale, and every level was checked with a computer solver so that every jump and every hidden scroll can be reached.</p>
+      <h3>How to play</h3><p>Run and jump to the temple gate at the end of each level, collecting golden laddoos on the way. Hanuman swings his gada (mace), does a Ground Pound and can fly for a short time on the wind. Rama shoots arrows that aim at the nearest demon, charges Fire Arrows to burn wooden walls and blocks spears with a shield of light. Every level hides one golden scroll with a real fact from the Ramayana.</p>
+      <h3>Controls</h3><p>On a phone or tablet, use ◀ ▶ to run and ⤒ to jump. Tap ⤒ again in the air for a double jump, and as Hanuman hold it to fly. Tap 🔨 or 🏹 to attack, hold 🏹 to charge a Fire Arrow, tap 🛡 to block, and press ▼ with 🔨 in the air for a Ground Pound. On a computer, use the arrow keys or A and D to run, Space or W to jump, X to attack, C or Shift to block and P to pause.</p>
+      <h3>Skills kids practise</h3><ul><li>The story of the Ramayana and its characters</li><li>Real facts about Diwali, Dussehra and Ram Setu</li><li>Timing, jumping and hand-eye coordination</li><li>Learning a boss's pattern and trying again</li></ul>
+      <h3>For parents and teachers</h3><p>This is a cartoon action game for ages 6 and up. Hanuman uses his gada and Rama uses his bow, but demons simply vanish in a puff of smoke with no blood or gore, and Ravana is defeated in a flash of light. Easy mode gives six hearts and slower enemies. The story is told simply and with respect, and it is a lovely way to talk about the Ramayana before Diwali or Dussehra. Ask your child to read you the facts they find in the Fact Book.</p>
+      <p><a href="/guides/ramayana-quest/index.html">Read the full Ramayana: The Great Quest guide for parents and teachers</a>: what every level teaches and activities to try at home.</p>
+      <h3>More free games</h3><p><a href="/games/stick-spy-ops/index.html">Stick Spy Ops</a> &middot; <a href="/games/stick-cycle-race/index.html">Stick Cycle Race</a> &middot; <a href="/games/zombie-block-siege/index.html">Zombie Block Siege</a> &middot; <a href="/games/sky-blaster/index.html">Sky Blaster: Zombie Flight</a> &middot; <a href="/games/friend-rescue/index.html">Friend Rescue Quest</a> &middot; <a href="/games/rough-note-showdown/index.html">Rough Note Showdown</a> &middot; <a href="/">All games</a></p>
+      <p><a href="/parents/index.html">Parents' Corner</a> &middot; <a href="/guides/index.html">Game Guides</a> &middot; <a href="/whats-new/index.html">What's New</a> &middot; <a href="/about/index.html">About</a> &middot; <a href="/contact/index.html">Contact</a> &middot; <a href="/privacy-policy/index.html">Privacy Policy</a></p>
+    </section>
+    <!--/SEO-BODY-->
+<canvas id="c" tabindex="0"></canvas>
+<div id="btns" class="hidden"><button id="lB" aria-label="Left">◀</button><button id="rB" aria-label="Right">▶</button><button id="dB" aria-label="Down">▼</button><button id="jB" aria-label="Jump">⤒</button><button id="aB" aria-label="Attack">🔨</button><button id="sB" aria-label="Block">🛡</button><button id="pauseB" aria-label="Pause">⏸</button></div>
+<button id="skip" hidden>Skip ⏭</button>
+<button id="finishB" hidden>🏆 Finish</button>
+<div id="rot">📱↻ Turn your phone sideways for a bigger view</div>
+<div id="menu"><a class="back" href="/index.html">← KIDS GAMES 4U</a><div class="card" id="card"></div></div>
+<script src="core.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,5 +1,43 @@
 // Full parent guides for the action and party games. Honest about content, so parents can decide.
 export default {
+  'ramayana-quest': { date: '2026-12-01',
+    desc: 'A parent guide to Ramayana: The Great Quest: a 30-level cartoon adventure for ages 6 and up that tells the story of Hanuman, Rama, Sita and Diwali, with 30 real facts to find.',
+    body: `
+<p>Ramayana: The Great Quest is a cartoon platform adventure that tells the story of the Ramayana, the ancient Indian epic written by the sage Valmiki. Children play the story in two chapters. In the first, they are Hanuman, who carries Rama's ring across the ocean to find Sita in Lanka. In the second, they are Rama, with his brother Lakshmana beside him, who crosses the bridge of floating stones, wins the battle of Lanka and brings Sita home. The game ends in Ayodhya on the night of Diwali, with rows of diyas, a rangoli and fireworks that children launch by tapping the sky.</p>
+
+<h2>Is it right for my child?</h2>
+<p>We recommend it for ages 6 and up. There is cartoon combat: Hanuman swings his gada (mace) and Rama shoots arrows. The demons are drawn as goofy cartoon rakshasas with little horns, and when one is beaten it simply vanishes in a puff of smoke and stars. There is no blood or gore. Ravana is defeated in a flash of golden light, the sky turns bright, and the story moves straight on to the happy ending. Losing all your hearts restarts the level, but every level is short, and checkpoint flags mean a fall only sends you back a little way. Easy mode gives six hearts instead of four and slows the enemies down, which suits younger players.</p>
+
+<h2>What children practise</h2>
+<ul>
+<li><strong>The story of the Ramayana.</strong> Short scenes between chapters tell the tale in simple words: Rama gives Hanuman his ring, Hanuman finds Sita in Ashoka Vatika, Lakshmana is hurt and Hanuman carries the Sanjeevani mountain, and everyone returns home for Diwali.</li>
+<li><strong>Real facts.</strong> Every level hides one golden scroll, often up high, with a fact such as why Kumbhakarna was so hard to wake, what Ram Setu is, or why Diwali is a festival of lamps. Found facts are kept in a Fact Book.</li>
+<li><strong>Timing and coordination</strong> for jumps, double jumps, flying across chasms and crumbling stones.</li>
+<li><strong>Patience and pattern spotting.</strong> Each boss has a pattern. Children learn when it is safe to attack, when to jump over a shockwave and when to block.</li>
+</ul>
+
+<h2>The two chapters</h2>
+<p><strong>Chapter 1, Hanuman's Search (levels 1 to 15).</strong> Hanuman starts in the forest of Kishkindha and climbs Mount Mahendra. Then he flies over the open sea, where Simhika tries to catch his shadow and Surasa tests him. To pass Surasa, the player must remember Hanuman's clever trick from the story: he grew huge, then became tiny and flew in and out of her mouth. On the shores of Lanka he crosses golden walls and moonlit rooftops, gets past Lankini at the city gate, and searches the palace gardens, a fire courtyard and a hedge maze. He finds Sita under a tree in Ashoka Vatika and gives her Rama's ring.</p>
+<p><strong>Chapter 2, Rama's Rescue (levels 16 to 30).</strong> Rama sets out from the shore of Rameswaram and hops across the floating stones of Ram Setu, each one marked with Rama's name. He lands on Suvela Hill, crosses the battlefield, wakes the giant Kumbhakarna and faces Meghnad, who hides in the clouds. Level 25 lets children play as Hanuman again on his famous flight to the Himalayas for the Sanjeevani herb. After the fortress walls, a chariot road and Ravana's palace steps comes the final battle. First Ravana attacks from his flying chariot, the Pushpaka Vimana. Then he shows his ten heads, and each arrow makes one head dizzy. Finally the sage Agastya's gift, the Brahmastra, ends the battle.</p>
+
+<h2>Controls</h2>
+<p>On a phone or tablet, use the on-screen buttons. ◀ and ▶ run, ⤒ jumps (tap it again in the air for a double jump, and hold it as Hanuman to fly), 🔨 or 🏹 attacks, 🛡 blocks and ▼ with 🔨 in the air does a Ground Pound. Rama's arrows aim at the nearest demon by themselves, so children can focus on moving. Holding 🏹 charges a Fire Arrow that burns wooden walls. On a computer, use the arrow keys or A and D to run, Space or W to jump, X to attack, C or Shift to block and P to pause.</p>
+
+<h2>Talking about the story</h2>
+<ul>
+<li>Read the facts in the Fact Book together. Ask which character your child liked best and why.</li>
+<li>Talk about the qualities the story celebrates: Hanuman's loyalty and courage, Lakshmana's care for his brother, and Sita's hope while she waited.</li>
+<li>Before Diwali or Dussehra, ask your child to explain what each festival celebrates, using what they learned in the game.</li>
+<li>Families tell the Ramayana in many ways. If your family's version is different, the differences are a great thing to talk about.</li>
+</ul>
+
+<h2>Activities away from the screen</h2>
+<ul>
+<li>Draw a map of the journey from Ayodhya to Kishkindha, across the sea to Lanka and home again.</li>
+<li>Make a simple rangoli with coloured rice, chalk or flower petals, like the one in the finale.</li>
+<li>Test which things float in a bowl of water, then talk about the story of the floating stones of Ram Setu.</li>
+</ul>
+` },
   'friend-rescue': { date: '2026-11-30',
     desc: 'A parent guide to Friend Rescue Quest: a 12-level cartoon platform adventure for ages 6 and up with switch puzzles, friend powers, no gore and no game over.',
     body: `
