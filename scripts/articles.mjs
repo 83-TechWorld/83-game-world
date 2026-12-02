@@ -295,6 +295,7 @@ export const ARTICLES = [
 
 // Newest first. Dates come from when each game went live.
 export const UPDATES = [
+  ['2026-12-02', 'New: <a href="/games/maker-lab/index.html">Maker Lab: Best Out of Waste</a>, 38 STEM and craft projects for LKG to Class 5 that build themselves step by step in 3D and are read aloud, from a bottle bird feeder and a water filter to a motor fan, a solar car, a rain alarm and automatic drip watering.'],
   ['2026-12-01', 'New game: <a href="/games/ramayana-quest/index.html">Ramayana: The Great Quest</a>, a 30-level adventure where you fly as Hanuman to find Sita, then play as Rama to build Ram Setu, defeat Ravana and celebrate Diwali. Every level hides a real fact from the Ramayana.'],
   ['2026-11-30', 'New <a href="/guides/index.html">Game Guides</a>: a full guide for parents and teachers for every game, covering the right age, what each level teaches and activities away from the screen. Parents\' Corner also grows to 20 articles, with new guides on phonics, spelling, vocabulary, number sense, shapes, colours, the planets, habits, memory, puzzles, safety and choosing games.'],
   ['2026-11-24', 'All learning games now use one clear, friendly recorded voice, and the next question waits until the voice has finished speaking.'],

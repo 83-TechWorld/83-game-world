@@ -8,6 +8,7 @@ import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import * as acorn from 'acorn'
+import vm from 'vm'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const gamesDir = path.join(root, 'public/games')
@@ -66,6 +67,17 @@ for (const g of games) {
   for (const [k, t] of mine) add(all, t)
   manifests[g] = [...mine.keys()].sort()
   console.log(g.padEnd(22), manifests[g].length, 'lines')
+}
+// Maker Lab reads each step aloud as one whole clip (title, every step and "Why it works"). Must match makerLines() in maker-lab/maker.js.
+{
+  const dir = path.join(gamesDir, 'maker-lab'), ctx = { window: {} }
+  vm.createContext(ctx)
+  for (const f of fs.readdirSync(dir).filter(f => /^projects\d*\.js$/.test(f)).sort((a, b) => a.length - b.length || (a < b ? -1 : 1))) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx)
+  const mine = new Map()
+  for (const p of ctx.window.MAKER_PROJECTS || []) for (const t of [p.title, ...p.steps.map(s => s.t), 'Why it works. ' + p.why]) add(mine, t)
+  for (const [k, t] of mine) add(all, t)
+  manifests['maker-lab'] = [...mine.keys()].sort()
+  console.log('maker-lab'.padEnd(22), manifests['maker-lab'].length, 'lines')
 }
 fs.mkdirSync(path.join(root, 'public/voice'), { recursive: true })
 for (const g in manifests) fs.writeFileSync(path.join(root, 'public/voice', g + '.json'), JSON.stringify(manifests[g]))

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+ :root{--ink:#27315a;--soft:#55618a;--card:#fff}
+ html,body{margin:0;background:linear-gradient(#bfe8ff,#fff6e0 60%) fixed;font-family:'Baloo 2','Fredoka','Chalkboard SE','Comic Sans MS','Trebuchet MS',system-ui,sans-serif;color:var(--ink)}
+ body.working{overflow:hidden}
+ a{color:#2848c7}
+ #gallery{max-width:1100px;margin:0 auto;padding:14px 16px 40px;box-sizing:border-box}
+ .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ .back{background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;text-decoration:none;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.15);font-size:14px}
+ h1{margin:10px 0 0;font-size:clamp(28px,5.5vw,46px);line-height:1.05;color:#ff6a1a;text-shadow:0 3px 0 #ffe08a}
+ .sub{margin:4px 0 10px;font-weight:700;color:var(--soft);font-size:clamp(14px,2.4vw,18px)}
+ .filters{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+ .chip{border:0;border-radius:999px;padding:8px 14px;font:800 14px inherit;font-family:inherit;background:#fff;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.12);cursor:pointer}
+ .chip.small{font-size:13px;padding:6px 12px}.chip.on{background:#ff8c1a;color:#fff}
+ #count{font-weight:800;color:#2fa85a;margin:6px 0}
+ #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:8px}
+ .card{border:0;text-align:left;background:var(--card);border-radius:20px;padding:0 0 12px;box-shadow:0 6px 0 rgba(0,0,0,.1);cursor:pointer;font-family:inherit;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;border-top:6px solid var(--cc);transition:transform .15s}
+ .card:hover{transform:translateY(-3px)}
+ .th{position:relative;background:#dff3ff;aspect-ratio:36/26}.th img{width:100%;height:100%;display:block;object-fit:cover}
+ .th em{position:absolute;right:8px;top:8px;background:#2fa85a;color:#fff;border-radius:999px;padding:2px 10px;font-style:normal;font-weight:800;font-size:13px}
+ .card b{font-size:18px;margin:8px 12px 0}.card small{margin:2px 12px;font-weight:800;color:var(--soft)}.card span{margin:4px 12px;font-weight:600;font-size:14px;line-height:1.35}
+ .card u{text-decoration:none;margin:4px 12px 0;font-size:12px;font-weight:800;color:#a06a1a}
+ .intro{background:#fff;border-radius:20px;padding:12px 16px;margin:14px 0;box-shadow:0 4px 0 rgba(0,0,0,.08);font-weight:600;line-height:1.5}
+ #game-guide{background:#fff;border-radius:20px;padding:14px 18px;margin-top:20px;line-height:1.55;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+ #game-guide h2{margin-top:0}
+ /* workshop */
+ #work{position:fixed;inset:0;display:flex;flex-direction:row;background:#dff3ff}
+ #work[hidden]{display:none}
+ #view{position:relative;flex:1;min-width:0}
+ #c3d{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+ #hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(255,255,255,.9);border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;transition:opacity .5s;pointer-events:none;white-space:nowrap}
+ #hint.gone{opacity:0}
+ #home{position:absolute;left:10px;top:10px;border:0;border-radius:999px;padding:8px 14px;font:800 14px inherit;font-family:inherit;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.15);cursor:pointer}
+ #replay{position:absolute;right:10px;top:10px;border:0;border-radius:999px;padding:8px 14px;font:800 14px inherit;font-family:inherit;background:#fff;color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.15);cursor:pointer}
+ #panel{width:min(400px,40vw);background:#fffdf6;box-shadow:-4px 0 18px rgba(0,0,0,.12);padding:14px 16px 16px;box-sizing:border-box;overflow:auto;display:flex;flex-direction:column;gap:8px}
+ #ptitle{margin:0;font-size:22px;line-height:1.15}#ptitle span{font-size:26px}
+ .phead{display:flex;align-items:flex-start;gap:8px}.phead h2{flex:1}
+ #voiceB{border:0;border-radius:999px;width:44px;height:44px;flex:none;font-size:22px;background:#eef1f8;box-shadow:0 3px 0 #c5cbe0;cursor:pointer}
+ #voiceB.talk{background:#ffe08a;animation:talk .8s infinite}@keyframes talk{50%{transform:scale(1.1)}}
+ #pmeta{font-size:13px;font-weight:800;color:var(--soft)}
+ #dots{display:flex;gap:5px;flex-wrap:wrap}#dots i{width:22px;height:8px;border-radius:9px;background:#e1e6f2}#dots i.done{background:#7fd18b}#dots i.on{background:#ff8c1a}
+ #stepNo{font-weight:900;color:#ff6a1a;font-size:15px;text-transform:uppercase;letter-spacing:.5px}
+ #stepText{font-size:clamp(18px,2.2vw,22px);font-weight:700;line-height:1.35;margin:0}
+ #adult{background:#ffe3e3;color:#b0103a;border-radius:12px;padding:6px 10px;font-weight:800;font-size:14px}
+ #tip{background:#fff6d6;border-radius:12px;padding:6px 10px;font-weight:700;font-size:14px}
+ #need ul{list-style:none;padding:0;margin:6px 0;display:grid;gap:5px}#need li{display:flex;gap:8px;align-items:center;font-weight:700;background:#f3f6ff;border-radius:12px;padding:5px 8px}#need li span{font-size:22px}
+ .safe{background:#ffe3e3;border-radius:12px;padding:6px 10px;font-weight:700;font-size:14px;color:#8a1030}
+ #extra>div{border-radius:14px;padding:8px 12px;margin:6px 0;font-weight:600;line-height:1.4}
+ .why{background:#e6f2ff}.uniq{background:#f0e8ff}.show{background:#e6fbe9}#extra ul{margin:4px 0;padding-left:20px}#extra p{margin:4px 0}
+ .nav{display:flex;gap:8px;margin-top:auto;padding:8px 0 2px;position:sticky;bottom:-16px;background:#fffdf6;box-shadow:0 -8px 10px #fffdf6}
+ .btn{border:0;border-radius:999px;padding:12px 18px;font:900 17px inherit;font-family:inherit;background:#eef1f8;color:var(--ink);box-shadow:0 5px 0 #c5cbe0;cursor:pointer}
+ .btn.pri{flex:1;background:linear-gradient(#ffb03a,#ff7a1a);color:#fff;box-shadow:0 5px 0 #c2540a}
+ .btn:disabled{opacity:.4;cursor:default}.btn:active{transform:translateY(3px)}
+ #done{position:fixed;inset:0;background:rgba(20,30,60,.45);display:flex;align-items:center;justify-content:center;z-index:20}
+ #done[hidden]{display:none}
+ #doneBox{background:#fff;border-radius:26px;padding:18px 22px;max-width:min(520px,92vw);text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.15)}
+ #doneBox .big{font-size:64px}#doneBox h2{margin:4px 0;color:#ff6a1a;font-size:30px}#doneBox p{font-weight:700}#doneBox .btn{margin:5px;display:inline-block}.cnt{color:#2fa85a}
+ .th .emo{display:flex;align-items:center;justify-content:center;height:100%;font-size:90px;font-style:normal}
+ body.no3d #c3d,body.no3d #hint,body.no3d #replay{display:none}
+ body.no3d #view::after{content:'Your browser cannot show 3D models, but you can still follow every step here. 👉';position:absolute;inset:60px 20px auto;font-weight:800;font-size:18px;text-align:center}
+ #confetti{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+ #confetti i{position:absolute;top:-12px;width:10px;height:14px;border-radius:3px;animation:fall linear forwards}
+ @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+ @media (max-width:760px),(orientation:portrait){#work{flex-direction:column}#view{flex:1 1 52%}#panel{width:100%;flex:1 1 48%;box-shadow:0 -4px 18px rgba(0,0,0,.12);padding:10px 14px 12px}#ptitle{font-size:19px}#stepText{font-size:18px}}
+</style>
+<script src="/games/_shared/nav.js"></script>
+      <!--SEO-->
+    <title>Maker Lab – 38 Best Out of Waste STEM Projects for Kids in 3D, Step by Step | Kids Games 4u</title>
+    <meta name="google-adsense-account" content="ca-pub-3661874605610386" />
+    <script src="/games/_shared/ads.js"></script>
+    <meta name="description" content="Free best out of waste and STEM project ideas for LKG to Class 5, shown in 3D and read aloud step by step. Make a bird feeder, water filter, solar car, motor fan, rain alarm, automatic drip watering, tank overflow alarm, rainwater harvesting model and more." />
+    <meta name="keywords" content="best out of waste projects for kids, STEM projects for kids, school science project ideas, working model for school exhibition, recycled craft for kids, solar project for kids, motor project for kids, environment project for kids, Kids Games 4u" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#7cc6ff" />
+    <link rel="canonical" href="https://kidsgames4u.com/games/maker-lab/index.html" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:site_name" content="Kids Games 4u" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Maker Lab – 38 Best Out of Waste STEM Projects for Kids in 3D, Step by Step | Kids Games 4u" />
+    <meta property="og:description" content="Free best out of waste and STEM project ideas for LKG to Class 5, shown in 3D and read aloud step by step. Make a bird feeder, water filter, solar car, motor fan, rain alarm, automatic drip watering, tank overflow alarm, rainwater harvesting model and more." />
+    <meta property="og:url" content="https://kidsgames4u.com/games/maker-lab/index.html" />
+    <meta property="og:image" content="https://kidsgames4u.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Maker Lab – 38 Best Out of Waste STEM Projects for Kids in 3D, Step by Step | Kids Games 4u" />
+    <meta name="twitter:description" content="Free best out of waste and STEM project ideas for LKG to Class 5, shown in 3D and read aloud step by step. Make a bird feeder, water filter, solar car, motor fan, rain alarm, automatic drip watering, tank overflow alarm, rainwater harvesting model and more." />
+    <meta name="twitter:image" content="https://kidsgames4u.com/og-image.png" />
+    <script type="application/ld+json">[{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"Maker Lab: Best Out of Waste","url":"https://kidsgames4u.com/games/maker-lab/index.html","description":"Free best out of waste and STEM project ideas for LKG to Class 5, shown in 3D and read aloud step by step. Make a bird feeder, water filter, solar car, motor fan, rain alarm, automatic drip watering, tank overflow alarm, rainwater harvesting model and more.","applicationCategory":"EducationalApplication","genre":"Educational","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"isFamilyFriendly":true,"audience":{"@type":"PeopleAudience","suggestedMinAge":4,"suggestedMaxAge":11},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Kids Games 4u","url":"https://kidsgames4u.com/"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kids Games 4u","item":"https://kidsgames4u.com/"},{"@type":"ListItem","position":2,"name":"Learn & Play","item":"https://kidsgames4u.com/"},{"@type":"ListItem","position":3,"name":"Maker Lab: Best Out of Waste","item":"https://kidsgames4u.com/games/maker-lab/index.html"}]}]</script>
+    <!--/SEO-->
+  </head>
+<body>
+    <!--SEO-BODY-->
+    <noscript><style>html,body{height:auto!important;overflow:auto!important}#game-guide{display:block!important}</style></noscript>
+    <section id="game-guide" class="about-game" hidden>
+      <h2>About Maker Lab: Best Out of Waste: a free game for ages 4-11</h2>
+      <p>Maker Lab: Best Out of Waste is a 3D project guide for children from LKG to Class 5. It shows 38 simple STEM and craft projects made from things families usually throw away, such as plastic bottles, paper cups, egg trays, cardboard boxes and old CDs, plus simple working models with toy motors, batteries, buzzers and small solar panels. Each project builds itself step by step as a 3D model that children can turn and zoom, and a friendly recorded voice reads every step aloud, so children who are still learning to read can follow along.</p>
+      <p>The 38 projects are grouped into Green Earth (planters, a hanging bottle garden, compost, rainwater harvesting, automatic drip watering, a solar water heater, a tank overflow alarm, a water wheel and a newspaper bag), Caring Hands (a bird feeder, a foot pedal dustbin, a road safety traffic light and a chore wheel), Science &amp; Maths (a water filter, a solar oven, a cup telephone, a box guitar, a straw rocket, a rain gauge, a sundial, a breathing lungs model, a volcano, a periscope, a catapult and a bottle cap abacus) and Tech &amp; Machines (a mini electric fan, a fan boat, a wind turbine that lights an LED, a solar car, a rain alarm, a steady hand buzzer game, a balloon car, a CD hovercraft, a syringe hydraulic lift, a light-up circuit house and a bottle lighthouse). Each one is marked for LKG to UKG, Class 1 to 3 or Class 4 to 5, with the time it takes.</p>
+      <h3>How to play</h3><p>Choose a project, or filter by topic and class. Step 0 lists the waste materials to collect. Press Next step to watch each part fly in and glow, drag the model to turn it, and pinch or scroll to zoom. Steps marked with a teacher need a grown-up. The last step shows the project working, explains why it works, gives ideas to make it unique and a short script to present it at school.</p>
+      <h3>Controls</h3><p>Works by touch on phones and tablets and with a mouse on computers. Tap a project card, then use Next step and Back. Each step is read aloud, and the speaker button turns the voice off. Drag the 3D model to turn it, and pinch or use the mouse wheel to zoom. Show again replays the current step, and All projects returns to the list.</p>
+      <h3>Skills kids practise</h3><ul><li>Reusing waste: reduce, reuse, recycle</li><li>Simple science: gravity, capillary action, air pressure, sound, levers, motors, circuits and solar energy</li><li>Following steps in order</li><li>Fine motor skills: cutting, folding, gluing and tying</li><li>Presenting a project at school</li></ul>
+      <h3>For parents and teachers</h3><p>Every project uses materials from home and steps marked for an adult, usually cutting bottles or making holes. Let your child lead and do the folding, gluing, decorating and testing. The Show it at school box gives a few simple sentences children can say when they present their project, and the Make it your own ideas help each child make a version that is different from everyone else's.</p>
+      <p><a href="/guides/maker-lab/index.html">Read the full Maker Lab: Best Out of Waste guide for parents and teachers</a>: what every level teaches and activities to try at home.</p>
+      <h3>More free games</h3><p><a href="/games/alphabet-safari/index.html">Alphabet Safari</a> &middot; <a href="/games/number-rocket/index.html">Number Rocket</a> &middot; <a href="/games/block-builder/index.html">Block Builder</a> &middot; <a href="/games/shape-dash/index.html">Shape Dash</a> &middot; <a href="/games/word-zoo/index.html">Word Zoo</a> &middot; <a href="/games/planet-parade/index.html">Planet Parade</a> &middot; <a href="/">All games</a></p>
+      <p><a href="/parents/index.html">Parents' Corner</a> &middot; <a href="/guides/index.html">Game Guides</a> &middot; <a href="/whats-new/index.html">What's New</a> &middot; <a href="/about/index.html">About</a> &middot; <a href="/contact/index.html">Contact</a> &middot; <a href="/privacy-policy/index.html">Privacy Policy</a></p>
+    </section>
+    <!--/SEO-BODY-->
+<div id="gallery">
+  <div class="top"><a class="back" href="/index.html">← KIDS GAMES 4U</a></div>
+  <h1>Maker Lab: Best Out of Waste</h1>
+  <p class="sub">38 easy STEM and craft projects for LKG to Class 5, from bird feeders to motors, solar power and alarms. Watch each one build in 3D, step by step, then make it at home!</p>
+  <div class="filters" id="chips"></div>
+  <div class="filters" id="lvls"></div>
+  <div id="count"></div>
+  <div id="cards"></div>
+  <div class="intro">🧒 <b>How to use Maker Lab:</b> pick a project, collect the waste materials on the list, then press <b>Next step</b>. Each new part flies in and glows. Drag the model to turn it round, and pinch or scroll to zoom. Steps marked 👩‍🏫 need a grown-up's help. Every step is read aloud; tap 🔊 to turn the voice off. On the last step, press <b>Try it!</b> to see your project work.</div>
+</div>
+<div id="work" hidden>
+  <div id="view"><canvas id="c3d"></canvas><button id="home">← All projects</button><button id="replay">🔁 Show again</button><div id="hint">👆 Drag to turn the model · pinch or scroll to zoom</div></div>
+  <div id="panel">
+    <div class="phead"><h2 id="ptitle"></h2><button id="voiceB" title="Voice on or off" aria-label="Voice on or off">🔊</button></div><div id="pmeta"></div><div id="dots"></div>
+    <div id="stepNo"></div><p id="stepText"></p>
+    <div id="adult">👩‍🏫 Ask a grown-up to help with this step.</div><div id="tip"></div>
+    <div id="need"></div><div id="extra"></div>
+    <div class="nav"><button class="btn" id="prev">◀ Back</button><button class="btn pri" id="next">Next step ▶</button></div>
+  </div>
+</div>
+<div id="done" hidden><div id="doneBox"></div></div>
+<div id="confetti"></div>
+<script src="three.min.js"></script>
+<script src="projects.js"></script>
+<script src="projects2.js"></script>
+<script src="projects3.js"></script>
+<script src="projects4.js"></script>
+<script src="projects5.js"></script>
+<script src="maker.js"></script>
+</body>
+</html>

@@ -370,4 +370,47 @@ export default {
 <p><strong>Is this the same as other falling-block games?</strong> The idea of clearing rows is similar, but every piece is a real geometric shape, and the board is cut into triangle quarters so slanted shapes can fit.</p>
 <p><strong>Where can I read more?</strong> See <a href="/parents/teaching-shapes-to-young-children/index.html">teaching shapes to young children</a>.</p>
 ` },
+  'maker-lab': { date: '2026-12-02',
+    desc: 'A parent and teacher guide to Maker Lab: 38 best out of waste STEM projects for LKG to Class 5, shown in 3D and read aloud step by step, with the science behind each one.',
+    body: `
+<p>Maker Lab: Best Out of Waste is a free 3D project guide for children from LKG to Class 5. It shows 38 simple projects that turn things families usually throw away, such as plastic bottles, paper cups, egg trays, cardboard boxes, old CDs and newspaper, into something useful or fun. Some are working models with a small toy motor, AA batteries, a buzzer or a toy solar panel. Each project builds itself on screen, one step at a time. New parts fly in and glow, children can drag the model to look at it from every side, and a recorded voice reads every step aloud for children who are still learning to read.</p>
+
+<h2>Why build from waste?</h2>
+<p>School exhibitions often ask for a "best out of waste" or a working model project. These projects teach the three Rs, reduce, reuse and recycle, in a very real way, because the child's own bottle or box becomes the project. They also bring science to life. A child who has watched water climb a cotton string in their own planter remembers capillary action far better than one who has only read the word.</p>
+
+<h2>The 38 projects</h2>
+<p><strong>Green Earth:</strong> Self-Watering Planter, Hanging Bottle Garden, Egg Tray Seed Starter, Compost in a Bottle, Rainwater Harvesting House, Newspaper Shopping Bag, Pinwheel Windmill, Automatic Drip Watering, Solar Water Heater, Water Tank Overflow Alarm and Spoon Water Wheel.</p>
+<p><strong>Caring Hands:</strong> Bottle Bird Feeder, Foot Pedal Dustbin, Road Safety Traffic Light and My Helper Chore Wheel.</p>
+<p><strong>Science &amp; Maths:</strong> Bottle Water Filter, Pizza Box Solar Oven, Paper Cup Telephone, Shoe Box Guitar, Straw Rocket, Bottle Rain Gauge, Paper Plate Sundial, Breathing Lungs Model, Erupting Volcano, Carton Periscope, Ice-Cream Stick Catapult and Bottle Cap Abacus.</p>
+<p><strong>Tech &amp; Machines:</strong> Mini Electric Fan, Bottle Fan Boat, Wind Turbine Light, Solar Powered Car, Rain Alarm, Steady Hand Buzzer Game, Balloon-Powered Car, CD Hovercraft, Syringe Hydraulic Lift, Light-Up Circuit House and Bottle Lighthouse.</p>
+
+<h2>Motors, buzzers and solar panels</h2>
+<p>Eleven projects use simple parts that cost little at a hobby or electronics shop, or can be taken from a broken toy: a small 3 V toy motor, a buzzer, an LED, two AA batteries in a holder, or a small toy solar panel. They show children how electricity becomes movement, sound and light. The rain alarm and the water tank overflow alarm use mechanical switches, a clothes peg and a float, so they work reliably without any electronics knowledge. Water projects like Automatic Drip Watering and the overflow alarm also show how families and farmers can save water every day.</p>
+
+<h2>Which project for which class?</h2>
+<ul>
+<li><strong>LKG to UKG:</strong> the bird feeder, egg tray seed starter, cup telephone, straw rocket, traffic light, chore wheel, rain gauge and bottle cap abacus. They need only a few steps, and the adult does any cutting.</li>
+<li><strong>Class 1 to 3:</strong> the self-watering planter, hanging garden, compost bottle, newspaper bag, water filter, box guitar, pinwheel windmill, balloon car, CD hovercraft, lighthouse, mini fan, drip watering, water wheel, sundial, lungs model, volcano, periscope and catapult.</li>
+<li><strong>Class 4 to 5:</strong> the rainwater harvesting house, foot pedal dustbin, solar oven, hydraulic lift, light-up circuit house, fan boat, wind turbine light, rain alarm, tank overflow alarm, steady hand game, solar water heater and solar car. These make strong working models for a science exhibition.</li>
+</ul>
+
+<h2>How each project page works</h2>
+<p>Step 0 lists every material to collect, with a safety note. Each following step shows one action in the 3D model. Steps that need cutting, poking holes or batteries are marked for a grown-up. The final step, Try it, shows the project working: water dripping through the filter, the pedal opening the dustbin lid, the balloon car zooming across the table. Below it are three boxes:</p>
+<ul>
+<li><strong>Why it works</strong> explains the science in a few child-friendly sentences.</li>
+<li><strong>Make it your own</strong> gives three ideas to change the project, so every child's version is different. Many of these turn the model into a small experiment, such as testing three different wicks or racing two balloon cars.</li>
+<li><strong>Show it at school</strong> gives two or three sentences a child can say when presenting the project to the class or to judges.</li>
+</ul>
+
+<h2>Safety</h2>
+<p>Cutting plastic bottles is the most common adult step, because the cut edge can be sharp. Cover it with tape after cutting. The hydraulic lift uses syringes with no needles. All electric projects use only AA or AAA batteries or a small toy solar panel: never wall sockets, phone batteries or button cells, which are dangerous if swallowed. Keep fingers and hair away from spinning motor blades, and keep batteries away from water in the boat and alarm projects. The lighthouse uses a battery tea-light and never a real flame. The water filter makes water look cleaner, but that water is still not safe to drink.</p>
+
+<h2>Tips for parents and teachers</h2>
+<ul>
+<li>Start a "making box" at home for clean bottles, caps, boxes and paper rolls, so materials are ready when your child wants to build.</li>
+<li>Let the child lead. Adults can do the cutting, but the child should fold, glue, decorate and test.</li>
+<li>Ask "what would happen if...?" questions and test the answer together. That turns a craft into science.</li>
+<li>For a class, put children in small groups, one project per group, and finish with a mini exhibition where each group uses its Show it at school lines.</li>
+</ul>
+` },
 }
